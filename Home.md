@@ -1,1 +1,1 @@
-Welcome to the node-screenlogic wiki!
+Please see the sidebar for available pages.
