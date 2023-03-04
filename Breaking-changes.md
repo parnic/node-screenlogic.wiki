@@ -4,4 +4,4 @@
 * Typescript & promises (async/await) support.
 * Many methods now end with Async() such as `getVersion` -> `getVersionAsync`.
 
-See the Migration page for specific instructions on what has changed.
+See the [Migration page](https://github.com/parnic/node-screenlogic/wiki/Migration-guide) for specific instructions on what has changed.
