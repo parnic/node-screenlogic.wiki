@@ -19,8 +19,7 @@
 ### Added
 
 * Methods
-  * reconnectAsync()
-  * status()
+  * body.setCoolSetPoint(bodyId, temperature, senderId)
   * chlor.setIntellichlorIsActiveAsync(isActive, senderId)
   * circuit.setCircuitAsync(circuitId, nameIndex, circuitFunction, circuitInterface, freeze, colorPos, senderId)
   * equipment.getCircuitDefinitionsAsync(senderId)
@@ -28,18 +27,20 @@
   * equipment.getCustomNamesAsync(senderId)
   * equipment.setCustomNameAsync(idx, name, senderId)
   * equipment.setEquipmentConfigurationAsync(data, senderId)
+  * reconnectAsync()
+  * status()
 
 * Events
+  * coolSetPointChanged
   * intellichlorIsActive
   * circuit
   * circuitDefinitions
   * circuitNames
-  * setEquipmentConfiguration
-  * setEquipmentConfigurationAck
-  * coolSetPointChanged
-  * intellibriteDelay
   * getCustomNames
   * setCustomName
+  * setEquipmentConfigurationAck
+  * setEquipmentConfiguration
+  * intellibriteDelay
 
 ### Renamed
 
@@ -48,36 +49,36 @@
   * new UnitConnection(port, address, password) -> unit = new UnitConnection(), unit.init(gatewayName, address, port, password, senderId?)
   * connect() -> connectAsync()
   * close() -> closeAsync()
-  * getVersion(senderId) -> getVersionAsync(senderId)
-  * pingServer(senderId) -> pingServerAsync(senderId)
   * addClient(clientId, senderId) -> addClientAsync(clientId, senderId)
-  * removeClient(clientId, senderId) -> removeClientAsync(clientId, senderId)
-  * setHeatMode(controllerId, bodyType, heatMode, senderId) -> body.setHeatModeAsync(bodyId, heatMode, senderId)
-  * setSetPoint(controllerId, bodyType, temperature, senderId) -> body.setSetPointAsync(bodyId, temperature, senderId)
-  * getChemicalData(senderId) -> chem.getChemicalDataAsync(senderId)
-  * getChemHistoryData(fromTime, toTime, senderId) -> chem.getChemHistoryDataAsync(fromTime, toTime, senderId)
-  * getSaltCellConfig(senderId) -> chlor.getIntellichlorConfigAsync(senderId)
-  * setSaltCellOutput(controllerId, poolOutput, spaOutput, senderId) -> chlor.setIntellichlorOutputAsync(poolOutput, spaOutput, senderId)
-  * setCircuitRuntimebyId(circuitId, runTime, senderId) -> circuit.setCircuitRuntimebyIdAsync(circuitId, runTime, senderId)
-  * setCircuitState(controllerId, circuitId, circuitState, senderId) -> circuit.setCircuitStateAsync(circuitId, circuitState, senderId)
-  * sendLightCommand(controllerId, command, senderId) -> circuit.sendLightCommandAsync(command, senderId)
+  * addNewScheduleEvent(scheduleType, senderId) -> schedule.addNewScheduleEventAsync(scheduleType, senderId)
   * cancelDelay(senderId) -> equipment.cancelDelayAsync(senderId)
+  * deleteScheduleEventById(scheduleId, senderId) -> schedule.deleteScheduleEventByIdAsync(scheduleId, senderId)
+  * getChemHistoryData(fromTime, toTime, senderId) -> chem.getChemHistoryDataAsync(fromTime, toTime, senderId)
+  * getChemicalData(senderId) -> chem.getChemicalDataAsync(senderId)
   * getControllerConfig(senderId) -> equipment.getControllerConfigAsync(senderId)
   * getEquipmentConfiguration(senderId) -> equipment.getEquipmentConfigurationAsync(senderId)
-  * getPoolStatus(senderId) -> equipment.getEquipmentStateAsync(senderid)
   * getHistoryData(fromTime, toTime, senderId) -> equipment.getHistoryDataAsync(fromTime, toTime, senderId)
-  * getSystemTime(senderId) -> equipment.getSystemTimeAsync(senderid)
-  * setSystemTime(date, adjustForDST, senderId) -> equipment.setSystemTimeAsync(date, adjustForDST, senderid)
-  * getWeatherForecast(senderId) -> equipment.getWeatherForecastAsync(senderId)
+  * getPoolStatus(senderId) -> equipment.getEquipmentStateAsync(senderid)
   * getPumpStatus(pumpId, senderId) -> pump.getPumpStatusAsync(pumpId, senderId)
-  * setPumpFlow(pumpId, circuitId, setPoint, isRPMs, senderId) -> pump.setPumpSpeedAsync(pumpId, circuitId, speed, isRPMs, senderId)
-  * addNewScheduleEvent(scheduleType, senderId) -> schedule.addNewScheduleEventAsync(scheduleType, senderId)
-  * deleteScheduleEventById(scheduleId, senderId) -> schedule.deleteScheduleEventByIdAsync(scheduleId, senderId)
+  * getSaltCellConfig(senderId) -> chlor.getIntellichlorConfigAsync(senderId)
   * getScheduleData(scheduleType, senderId) -> schedule.getScheduleDataAsync(scheduleType, senderId)
+  * getSystemTime(senderId) -> equipment.getSystemTimeAsync(senderid)
+  * getVersion(senderId) -> getVersionAsync(senderId)
+  * getWeatherForecast(senderId) -> equipment.getWeatherForecastAsync(senderId)
+  * pingServer(senderId) -> pingServerAsync(senderId)
+  * removeClient(clientId, senderId) -> removeClientAsync(clientId, senderId)
+  * sendLightCommand(controllerId, command, senderId) -> circuit.sendLightCommandAsync(command, senderId)
+  * setCircuitRuntimebyId(circuitId, runTime, senderId) -> circuit.setCircuitRuntimebyIdAsync(circuitId, runTime, senderId)
+  * setCircuitState(controllerId, circuitId, circuitState, senderId) -> circuit.setCircuitStateAsync(circuitId, circuitState, senderId)
+  * setHeatMode(controllerId, bodyType, heatMode, senderId) -> body.setHeatModeAsync(bodyId, heatMode, senderId)
+  * setPumpFlow(pumpId, circuitId, setPoint, isRPMs, senderId) -> pump.setPumpSpeedAsync(pumpId, circuitId, speed, isRPMs, senderId)
+  * setSaltCellOutput(controllerId, poolOutput, spaOutput, senderId) -> chlor.setIntellichlorOutputAsync(poolOutput, spaOutput, senderId)
   * setScheduleEventById(scheduleId, circuitId, startTime, stopTime, dayMask, flags, heatCmd, heatSetPoint, senderId) -> schedule.setScheduleEventByIdAsync(scheduleId, circuitId, startTime, stopTime, dayMask, flags, heatCmd, heatSetPoint, senderId)
+  * setSetPoint(controllerId, bodyType, temperature, senderId) -> body.setSetPointAsync(bodyId, temperature, senderId)
+  * setSystemTime(date, adjustForDST, senderId) -> equipment.setSystemTimeAsync(date, adjustForDST, senderid)
 
 * Events
   * poolStatus -> equipmentState
   * saltCellConfig -> intellichlorConfig
-  * setSaltCellConfig -> setIntellichlorConfig
   * setPumpFlow -> setPumpSpeed
+  * setSaltCellConfig -> setIntellichlorConfig
