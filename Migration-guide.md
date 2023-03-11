@@ -19,9 +19,9 @@
 ### Added
 
 * Methods
-  * body.setCoolSetPoint(bodyId, temperature, senderId)
+  * bodies.setCoolSetPoint(bodyId, temperature, senderId)
   * chlor.setIntellichlorIsActiveAsync(isActive, senderId)
-  * circuit.setCircuitAsync(circuitId, nameIndex, circuitFunction, circuitInterface, freeze, colorPos, senderId)
+  * circuits.setCircuitAsync(circuitId, nameIndex, circuitFunction, circuitInterface, freeze, colorPos, senderId)
   * equipment.getCircuitDefinitionsAsync(senderId)
   * equipment.getCircuitNamesAsync(size, senderId)
   * equipment.getCustomNamesAsync(senderId)
@@ -67,14 +67,14 @@
   * getWeatherForecast(senderId) -> equipment.getWeatherForecastAsync(senderId)
   * pingServer(senderId) -> pingServerAsync(senderId)
   * removeClient(clientId, senderId) -> removeClientAsync(clientId, senderId)
-  * sendLightCommand(controllerId, command, senderId) -> circuit.sendLightCommandAsync(command, senderId)
-  * setCircuitRuntimebyId(circuitId, runTime, senderId) -> circuit.setCircuitRuntimebyIdAsync(circuitId, runTime, senderId)
-  * setCircuitState(controllerId, circuitId, circuitState, senderId) -> circuit.setCircuitStateAsync(circuitId, circuitState, senderId)
-  * setHeatMode(controllerId, bodyType, heatMode, senderId) -> body.setHeatModeAsync(bodyId, heatMode, senderId)
+  * sendLightCommand(controllerId, command, senderId) -> circuits.sendLightCommandAsync(command, senderId)
+  * setCircuitRuntimebyId(circuitId, runTime, senderId) -> circuits.setCircuitRuntimebyIdAsync(circuitId, runTime, senderId)
+  * setCircuitState(controllerId, circuitId, circuitState, senderId) -> circuits.setCircuitStateAsync(circuitId, circuitState, senderId)
+  * setHeatMode(controllerId, bodyType, heatMode, senderId) -> bodies.setHeatModeAsync(bodyId, heatMode, senderId)
   * setPumpFlow(pumpId, circuitId, setPoint, isRPMs, senderId) -> pump.setPumpSpeedAsync(pumpId, circuitId, speed, isRPMs, senderId)
   * setSaltCellOutput(controllerId, poolOutput, spaOutput, senderId) -> chlor.setIntellichlorOutputAsync(poolOutput, spaOutput, senderId)
   * setScheduleEventById(scheduleId, circuitId, startTime, stopTime, dayMask, flags, heatCmd, heatSetPoint, senderId) -> schedule.setScheduleEventByIdAsync(scheduleId, circuitId, startTime, stopTime, dayMask, flags, heatCmd, heatSetPoint, senderId)
-  * setSetPoint(controllerId, bodyType, temperature, senderId) -> body.setSetPointAsync(bodyId, temperature, senderId)
+  * setSetPoint(controllerId, bodyType, temperature, senderId) -> bodies.setSetPointAsync(bodyId, temperature, senderId)
   * setSystemTime(date, adjustForDST, senderId) -> equipment.setSystemTimeAsync(date, adjustForDST, senderid)
 
 * Events
